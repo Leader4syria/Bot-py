@@ -21,7 +21,7 @@
                     <td>#{{ order.id }}</td>
                     <td>{{ order.user.first_name }} (@{{ order.user.username }})</td>
                     <td>{{ order.service.name }}</td>
-                    <td><span class="badge bg-warning text-dark">{{ order.status }}</span></td>
+                    <td><span class="badge bg-warning">{{ order.status }}</span></td>
                     <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
                 </tr>
                 {% else %}
