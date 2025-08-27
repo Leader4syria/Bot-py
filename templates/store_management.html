@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+{% block title %}إدارة المتجر{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">إدارة المتجر</h1>
+
+<div class="row">
+    <!-- Add Category Form -->
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">إضافة فئة جديدة</div>
+            <div class="card-body">
+                <form action="{{ url_for('add_category') }}" method="post">
+                    <div class="mb-3">
+                        <label for="cat_name" class="form-label">اسم الفئة</label>
+                        <input type="text" name="name" id="cat_name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="parent_id" class="form-label">الفئة الرئيسية (اختياري)</label>
+                        <select name="parent_id" id="parent_id" class="form-select">
+                            <option value="">-- لا يوجد --</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat.id }}">{{ cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">إضافة فئة</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Service Form -->
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">إضافة خدمة جديدة</div>
+            <div class="card-body">
+                <form action="{{ url_for('add_service') }}" method="post">
+                    <div class="mb-3">
+                        <label for="serv_name" class="form-label">اسم الخدمة</label>
+                        <input type="text" name="name" id="serv_name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">الوصف</label>
+                        <textarea name="description" id="description" class="form-control"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="price" class="form-label">السعر</label>
+                        <input type="number" step="0.01" name="price" id="price" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="category_id" class="form-label">الفئة</label>
+                        <select name="category_id" id="category_id" class="form-select" required>
+                            {% for cat in categories %}
+                                <option value="{{ cat.id }}">{{ cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">إضافة خدمة</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Display Existing Categories and Services -->
+<div class="card">
+    <div class="card-header">الفئات والخدمات الحالية</div>
+    <div class="card-body">
+        {% for category in categories if category.parent_id is none %}
+            <h5>📁 {{ category.name }}</h5>
+            <ul>
+                {% for service in category.services %}
+                    <li>🛠️ {{ service.name }} - ${{ service.price }}</li>
+                {% endfor %}
+                {% for sub_cat in category.subcategories %}
+                    <li>
+                        <strong>📁 {{ sub_cat.name }}</strong>
+                        <ul>
+                            {% for service in sub_cat.services %}
+                                <li>🛠️ {{ service.name }} - ${{ service.price }}</li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
